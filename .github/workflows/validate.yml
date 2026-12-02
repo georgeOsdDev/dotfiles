@@ -20,7 +20,7 @@ jobs:
         run: python3 -c "import json; json.load(open('.github/renovate.json'))"
 
       - name: Validate npm manifest
-        run: python3 -c "import json; json.load(open('wsl/npm/package.json'))"
+        run: python3 -c "import json; [json.load(open(p)) for p in ['wsl/npm/package.json', 'windows/npm/package.json']]"
 
   validate-toml:
     name: Validate TOML files
@@ -83,6 +83,7 @@ jobs:
           $files = @(
             'install.ps1',
             'windows/restore.ps1',
+            'windows/npm/packages.ps1',
             'windows/terminal/settings.ps1',
             'windows/PowerShell/Microsoft.PowerShell_profile.ps1'
           )
@@ -103,3 +104,4 @@ jobs:
           .\windows\tests\restore.Tests.ps1
           .\windows\tests\terminal.Tests.ps1
           .\windows\tests\profile.Tests.ps1
+          .\windows\tests\npm.Tests.ps1

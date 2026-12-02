@@ -3,6 +3,7 @@
 [CmdletBinding()]
 param(
     [switch]$SkipPackages,
+    [switch]$SkipNpm,
     [switch]$SkipPython,
     [switch]$SkipModules,
     [switch]$SkipTerminal,
@@ -89,12 +90,21 @@ try {
             "--accept-source-agreements", "--disable-interactivity")
     }
 
+    $npmPrefix = $null
+    if (-not $SkipNpm) {
+        $env:Path = "$([Environment]::GetEnvironmentVariable('Path', 'Machine'));$([Environment]::GetEnvironmentVariable('Path', 'User'))"
+        . (Join-Path $PSScriptRoot "windows\npm\packages.ps1")
+        $npmPrefix = Install-ManagedNpmPackages `
+            -PackagePath (Join-Path $PSScriptRoot "windows\npm\package.json") -BackupDirectory $backup
+    }
+
     $userPath = [Environment]::GetEnvironmentVariable("Path", "User")
     foreach ($path in @(
         (Join-Path $env:LOCALAPPDATA "Microsoft\WinGet\Links"),
-        (Join-Path $HOME ".local\bin")
+        (Join-Path $HOME ".local\bin"),
+        $npmPrefix
     )) {
-        if ($path -notin ($userPath -split ";")) {
+        if ($path -and $path -notin ($userPath -split ";")) {
             $userPath = @($userPath, $path) | Where-Object { $_ } | Join-String -Separator ";"
         }
     }

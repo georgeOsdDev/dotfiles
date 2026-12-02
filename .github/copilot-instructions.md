@@ -1,7 +1,7 @@
 # Copilot Instructions for dotfiles
 
 ## Repository Overview
-This is a cross-platform dotfiles repository managing software packages and configurations for Windows (winget) and WSL (mise, cargo, npm).
+This is a cross-platform dotfiles repository managing software packages and configurations for Windows (winget, npm) and WSL (mise, cargo, npm).
 For machine setup, follow [AGENTS.md](../AGENTS.md) and
 [setup/recovery](../windows/DEVBOX-SETUP.md) before changing the environment.
 
@@ -10,7 +10,7 @@ For machine setup, follow [AGENTS.md](../AGENTS.md) and
 ### Version Pinning
 - **mise** (`wsl/mise/config.toml`): Always use exact version numbers (e.g., `node = "24.12.0"`), never `latest` or `lts`. Renovate requires exact versions to detect updates.
 - **cargo** (`wsl/cargo/Cargo.toml`): Always use exact version pins with `=` prefix (e.g., `bat = "=0.26.1"`).
-- **npm** (`wsl/npm/package.json`): Use standard semver ranges in `dependencies`.
+- **npm** (`wsl/npm/package.json`, `windows/npm/package.json`): Use standard semver ranges in `dependencies`.
 
 ### File Structure
 - `windows/` — Windows-specific configs (winget, PowerShell)
@@ -29,7 +29,7 @@ For machine setup, follow [AGENTS.md](../AGENTS.md) and
 - **winget**: Add `{ "PackageIdentifier": "Author.Package" }` to `windows/winget-packages.json`.
 - **mise**: Add `toolname = "x.y.z"` (pinned) to `wsl/mise/config.toml`.
 - **cargo**: Add `crate-name = "=x.y.z"` (exact pin) to `wsl/cargo/Cargo.toml` under `[dependencies]`.
-- **npm**: Add to `dependencies` in `wsl/npm/package.json`.
+- **npm**: Add to `dependencies` in `wsl/npm/package.json` (WSL) or `windows/npm/package.json` (Windows).
 
 ### When Updating Versions
 - Renovate handles automatic updates for mise, cargo, and npm via PR.

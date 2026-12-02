@@ -1,12 +1,13 @@
 # dotfiles
 
-Cross-platform dotfiles for Windows (winget) and WSL (mise, cargo, npm) environments.
+Cross-platform dotfiles for Windows (winget, npm) and WSL (mise, cargo, npm) environments.
 
 ## What's managed
 
 | Tool | Config File | Auto-update |
 |------|------------|-------------|
 | **winget** (Windows) | `windows/winget-packages.json` | Manual (`winget upgrade`) |
+| **npm** (Windows) | `windows/npm/package.json` | Renovate (npm manager) |
 | **mise** (WSL) | `wsl/mise/config.toml` | Renovate (mise manager) |
 | **cargo** (WSL) | `wsl/cargo/Cargo.toml` | Renovate (cargo manager) |
 | **npm** (WSL) | `wsl/npm/package.json` | Renovate (npm manager) |
@@ -104,6 +105,24 @@ new-crate = "=1.0.0"
 ### npm (WSL)
 
 Edit `wsl/npm/package.json` and add to `dependencies`.
+
+### npm (Windows)
+
+Edit `windows/npm/package.json` and add to `dependencies` using standard
+semver ranges. `install.ps1` installs missing global packages after winget
+provides Node.js, and adds npm's global command directory to the user PATH.
+Existing packages are not upgraded; apply a changed range explicitly with
+`npm install -g '@playwright/cli@<range>'`. Use `-SkipNpm` to skip this step.
+
+Playwright CLI is included. In a project directory, run:
+
+```powershell
+playwright-cli --help
+playwright-cli open https://example.com
+```
+
+The browser is downloaded on first use; browser data and project workspaces
+are not managed by dotfiles.
 
 ## Auto-update with Renovate
 

@@ -30,7 +30,7 @@ Use PowerShell 7:
 ```powershell
 pwsh -NoProfile -File .\install.ps1
 # Reapply settings without reinstalling tools:
-pwsh -NoProfile -File .\install.ps1 -SkipPackages -SkipPython -SkipModules
+pwsh -NoProfile -File .\install.ps1 -SkipPackages -SkipNpm -SkipPython -SkipModules
 ```
 
 For a fresh Windows-only setup, pass `-SkipTerminal` until Ubuntu is
@@ -43,6 +43,14 @@ checksums, user PATH and private package inventories. Never publish backups.
 Errors are reported explicitly; configuration is applied after tool setup.
 Symlinks and administrative access are not needed for configuration.
 Some package installers may require elevation; follow organizational policy.
+
+Global Windows npm tools are declared in `windows/npm/package.json`.
+Setup requires Node.js 20 or newer (provided by the managed winget package),
+installs missing tools without upgrading existing ones, and records private
+`npm-before.json` / `npm-after.json` inventories in the recovery directory.
+The global npm command directory is added to the backed-up user PATH.
+Pass `-SkipNpm` to skip npm setup independently of winget.
+Recovery does not uninstall npm tools or Playwright browser downloads.
 
 Windows can redirect Documents (and `$PROFILE`) into OneDrive. The bootstrap
 does not change that setting. Its portable loader checks `~/dotfiles` on each
@@ -201,6 +209,7 @@ Before publishing, run the same targeted checks as CI:
 pwsh -NoProfile -File .\windows\tests\restore.Tests.ps1
 pwsh -NoProfile -File .\windows\tests\terminal.Tests.ps1
 pwsh -NoProfile -File .\windows\tests\profile.Tests.ps1
+pwsh -NoProfile -File .\windows\tests\npm.Tests.ps1
 ```
 
 Inside Ubuntu from the repository root:

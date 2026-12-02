@@ -46,6 +46,6 @@
   },
   "npm": {
     "enabled": true,
-    "fileMatch": ["wsl/npm/package\\.json$"]
+    "fileMatch": ["(?:wsl|windows)/npm/package\\.json$"]
   }
 }

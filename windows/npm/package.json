@@ -1,0 +1,9 @@
+{
+  "name": "dotfiles-windows-npm-global",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Windows global npm packages managed by dotfiles",
+  "dependencies": {
+    "@playwright/cli": "^0.1.25"
+  }
+}
