@@ -154,9 +154,22 @@ cargo install-update -a
 
 ### Update winget packages
 ```powershell
-winget upgrade --all
-# Then re-export: winget export -o windows/winget-packages.json
+# Show updates for managed packages that are already installed:
+pwsh -NoProfile -File .\windows\update-winget.ps1
+# Explicitly apply updates and record verified installed versions:
+pwsh -NoProfile -File .\windows\update-winget.ps1 -Apply
 ```
+
+The check displays winget's own results without parsing localized tables.
+Apply lets winget decide whether an upgrade is available; it does not force
+the versions recorded in JSON, override pins or install missing packages.
+All configured sources are checked using exact package IDs. The JSON is
+replaced only after upgrades and installed-version verification succeed;
+unmanaged packages are never added. On failure it is left unchanged, but
+earlier successful upgrades are not rolled back. Review the diff before
+committing. Private temporary inventories are removed on exit.
+Close affected applications or restart WSL only after saving your work;
+the script does not request automatic reboots or shut down WSL.
 
 ## Security Notes
 

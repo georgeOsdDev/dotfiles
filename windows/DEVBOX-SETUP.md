@@ -210,6 +210,7 @@ pwsh -NoProfile -File .\windows\tests\restore.Tests.ps1
 pwsh -NoProfile -File .\windows\tests\terminal.Tests.ps1
 pwsh -NoProfile -File .\windows\tests\profile.Tests.ps1
 pwsh -NoProfile -File .\windows\tests\npm.Tests.ps1
+pwsh -NoProfile -File .\windows\tests\winget.Tests.ps1
 ```
 
 Inside Ubuntu from the repository root:

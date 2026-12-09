@@ -83,6 +83,7 @@ jobs:
           $files = @(
             'install.ps1',
             'windows/restore.ps1',
+            'windows/update-winget.ps1',
             'windows/npm/packages.ps1',
             'windows/terminal/settings.ps1',
             'windows/PowerShell/Microsoft.PowerShell_profile.ps1'
@@ -105,3 +106,4 @@ jobs:
           .\windows\tests\terminal.Tests.ps1
           .\windows\tests\profile.Tests.ps1
           .\windows\tests\npm.Tests.ps1
+          .\windows\tests\winget.Tests.ps1
