@@ -1,12 +1,13 @@
 # dotfiles
 
-Cross-platform dotfiles for Windows (winget) and WSL (mise, cargo, npm) environments.
+Cross-platform dotfiles for Windows (winget, npm) and WSL (mise, cargo, npm) environments.
 
 ## What's managed
 
 | Tool | Config File | Auto-update |
 |------|------------|-------------|
 | **winget** (Windows) | `windows/winget-packages.json` | Manual (`winget upgrade`) |
+| **npm** (Windows) | `windows/npm/package.json` | Renovate (npm manager) |
 | **mise** (WSL) | `wsl/mise/config.toml` | Renovate (mise manager) |
 | **cargo** (WSL) | `wsl/cargo/Cargo.toml` | Renovate (cargo manager) |
 | **npm** (WSL) | `wsl/npm/package.json` | Renovate (npm manager) |
@@ -105,6 +106,24 @@ new-crate = "=1.0.0"
 
 Edit `wsl/npm/package.json` and add to `dependencies`.
 
+### npm (Windows)
+
+Edit `windows/npm/package.json` and add to `dependencies` using standard
+semver ranges. `install.ps1` installs missing global packages after winget
+provides Node.js, and adds npm's global command directory to the user PATH.
+Existing packages are not upgraded; apply a changed range explicitly with
+`npm install -g '@playwright/cli@<range>'`. Use `-SkipNpm` to skip this step.
+
+Playwright CLI is included. In a project directory, run:
+
+```powershell
+playwright-cli --help
+playwright-cli open https://example.com
+```
+
+The browser is downloaded on first use; browser data and project workspaces
+are not managed by dotfiles.
+
 ## Auto-update with Renovate
 
 This repo uses [Renovate](https://github.com/apps/renovate) to automatically create PRs when new versions are available.
@@ -135,9 +154,22 @@ cargo install-update -a
 
 ### Update winget packages
 ```powershell
-winget upgrade --all
-# Then re-export: winget export -o windows/winget-packages.json
+# Show updates for managed packages that are already installed:
+pwsh -NoProfile -File .\windows\update-winget.ps1
+# Explicitly apply updates and record verified installed versions:
+pwsh -NoProfile -File .\windows\update-winget.ps1 -Apply
 ```
+
+The check displays winget's own results without parsing localized tables.
+Apply lets winget decide whether an upgrade is available; it does not force
+the versions recorded in JSON, override pins or install missing packages.
+All configured sources are checked using exact package IDs. The JSON is
+replaced only after upgrades and installed-version verification succeed;
+unmanaged packages are never added. On failure it is left unchanged, but
+earlier successful upgrades are not rolled back. Review the diff before
+committing. Private temporary inventories are removed on exit.
+Close affected applications or restart WSL only after saving your work;
+the script does not request automatic reboots or shut down WSL.
 
 ## Security Notes
 
