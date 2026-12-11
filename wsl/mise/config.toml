@@ -4,21 +4,21 @@
 
 [tools]
 azd = "1.37.1"
-"pypi:azure-cli" = "2.93.0"
+"pypi:azure-cli" = "2.94.0"
 azure-functions-core-tools = "4.16.0"
 dotnet = ["10.0.403", "8.0.427"]
 fzf = "0.75.0"
-github-cli = "2.106.0"
+github-cli = "2.106.1"
 java = "temurin-27.0.1+0"
 jq = "1.8.2"
 k6 = "2.4.0"
 maven = "3.10.0"
-node = "26.13.1"
+node = "26.14.0"
 python = "3.15.2"
 ruby = "4.0.10"
-rust = "1.100.0"
+rust = "1.100.1"
 "ubi:mgdm/htmlq" = "0.4.0"
-uv = "0.13.10"
+uv = "0.13.13"
 yq = "4.54.3"
 
 [settings]
