@@ -5,9 +5,9 @@ description = "Cargo CLI tools managed by dotfiles"
 publish = false
 
 [dependencies]
-bat = "=0.26.1"
-cargo-binstall = "=1.28.0"
+bat = "=0.27.0"
+cargo-binstall = "=1.30.0"
 eza = "=0.23.5"
 fd-find = "=10.5.2"
 ripgrep = "=15.2.0"
-starship = "=1.27.0"
+starship = "=1.28.0"
